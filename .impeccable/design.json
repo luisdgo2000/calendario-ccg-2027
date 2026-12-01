@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "extensions": {
+    "darkColors": {
+      "suelo": "#0C1410", "superficie": "#142019", "superficie-2": "#1B2A21", "tinta": "#E5EDE4", "tinta-2": "#A9B9AD",
+      "hoja": "#6CC487", "grano": "#D13A2D", "grano-hondo": "#B42E22", "paja": "#E2B33E", "cielo": "#0B1626",
+      "cat-culto": "#5CC27F", "cat-oracion": "#8E9CFF", "cat-liderazgo": "#D49A63", "cat-ministerios": "#3FC1CC",
+      "cat-formacion": "#BFD05C", "cat-amt": "#9DABBF", "cat-especial": "#E182D5", "cat-libre": "#A8957E"
+    },
+    "shadows": {
+      "sombra": "0 1px 2px rgb(19 32 26 / 0.06), 0 10px 30px -8px rgb(19 32 26 / 0.18)",
+      "sombra-alta": "0 2px 6px rgb(19 32 26 / 0.08), 0 24px 60px -12px rgb(19 32 26 / 0.32)"
+    },
+    "motion": {
+      "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+      "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+      "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "press": "transform 160ms ease-out, scale 0.97",
+      "mes-entra": "380-420ms ease-out, translateX(dir * 28px) + blur(3px) to none, stagger 26ms",
+      "hoja-entra": "420ms ease-drawer (teléfono) / 260ms ease-out (escritorio)",
+      "hoja-sale": "240ms ease-out (teléfono) / 160ms (escritorio)",
+      "escena": "cámara amortiguada exp(-3.4 dt); matas crecen 1.7 s; reposo a ~30 cuadros/s"
+    },
+    "breakpoints": { "tableta": "760px", "escritorio": "1100px" },
+    "focus": "outline 3px solid var(--tinta); outline-offset 3px",
+    "rules": [
+      "Rojo cereza solo en acciones que se tocan.",
+      "Dorado solo para el ayuno.",
+      "Controles de una línea en píldora; contenedores y filas a 14px.",
+      "El 3D es mejora: el programa completo se lee sin WebGL ni movimiento."
+    ]
+  }
+}

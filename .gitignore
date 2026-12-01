@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Dependencias
+node_modules/
+
+# Build local (el sitio publicado vive en docs/)
+web/dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# PDF original de la iglesia: se queda fuera del repo público.
+# La fuente versionada es PROGRAMACION_CCG_2027.md.
+fuente/
+
+# Capturas de la revisión de diseño
+.impeccable/review/
+.impeccable/live/
+
+# Secretos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+token.json
+
+# Logs
+*.log
+npm-debug.log*

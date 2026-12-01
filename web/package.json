@@ -1,0 +1,27 @@
+{
+  "name": "calendario-ccg-2027-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Calendario web 3D de la Programación CCG 2027 (generado desde PROGRAMACION_CCG_2027.md).",
+  "scripts": {
+    "datos": "python3 ../generar_web.py",
+    "build": "npm run datos && node build.mjs",
+    "tarjeta": "node tarjeta.mjs",
+    "servir": "node pruebas/servidor.mjs",
+    "test": "node pruebas/funcional.mjs && node pruebas/rendimiento.mjs",
+    "lighthouse": "node pruebas/lighthouse.mjs",
+    "publicar": "npm run build && SITIO_URL=https://luisdgo2000.github.io/calendario-ccg-2027 node tarjeta.mjs && rm -rf ../docs && cp -R dist ../docs && touch ../docs/.nojekyll"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.2.6",
+    "@fontsource/atkinson-hyperlegible-next": "5.2.3",
+    "@phosphor-icons/core": "2.1.1",
+    "axe-core": "4.10.2",
+    "esbuild": "0.25.4",
+    "motion": "14.10.1",
+    "playwright": "1.61.1",
+    "postprocessing": "6.39.5",
+    "three": "0.170.0"
+  }
+}

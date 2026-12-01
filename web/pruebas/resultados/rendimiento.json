@@ -1,0 +1,354 @@
+{
+  "fecha": "2026-12-01T20:32:47.982Z",
+  "perfiles": [
+    {
+      "id": "escritorio",
+      "nombre": "Escritorio (sin límites)",
+      "ctx": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "deviceScaleFactor": 2
+      },
+      "cpu": 1,
+      "red": null,
+      "metas": {
+        "lcp": 1200,
+        "cls": 0.05,
+        "tbt": 100,
+        "inicialKB": 130,
+        "escenaKB": 180,
+        "fpsReposo": 55,
+        "p95": 25
+      },
+      "carga": {
+        "fcp": 92,
+        "lcp": 92,
+        "cls": 0,
+        "tbt": 9,
+        "tareasLargas": 1,
+        "escenaLista": 180.5,
+        "inicialKB": 112.1796875,
+        "escenaKB": 156.349609375,
+        "peticiones": 6,
+        "heapMB": 9.5367431640625
+      },
+      "listaMuro": 185,
+      "gpu": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+        "dpr": 1.75,
+        "dibujados": 303,
+        "nivel": "alto",
+        "mes": 3,
+        "efectos": [
+          "bloom",
+          "tilt-shift",
+          "viñeta",
+          "msaa"
+        ],
+        "planicie": {
+          "arboles": 46,
+          "arbustos": 70,
+          "zacate": 420,
+          "flores": 360,
+          "piedras": 50,
+          "tramosCerca": 60,
+          "carretas": 2,
+          "mariposas": 10,
+          "riachuelos": 2
+        },
+        "llamadas": 1,
+        "triangulos": 1
+      },
+      "fluidez": {
+        "reposo": {
+          "cuadros": 354,
+          "fps": 117.8,
+          "p50": 8.3,
+          "p95": 10.4,
+          "max": 11.5,
+          "largos": 0
+        },
+        "vuelos": {
+          "cuadros": 991,
+          "fps": 110,
+          "p50": 8.3,
+          "p95": 16.7,
+          "max": 17.7,
+          "largos": 0
+        },
+        "barrido": {
+          "cuadros": 312,
+          "fps": 119.7,
+          "p50": 8.3,
+          "p95": 9.2,
+          "max": 9.4,
+          "largos": 0
+        },
+        "desplazar": {
+          "cuadros": 310,
+          "fps": 119,
+          "p50": 8.3,
+          "p95": 9.1,
+          "max": 16.7,
+          "largos": 0
+        },
+        "cambioMes": {
+          "cuadros": 383,
+          "fps": 119.4,
+          "p50": 8.3,
+          "p95": 8.6,
+          "max": 9.3,
+          "largos": 0
+        },
+        "hoja": {
+          "cuadros": 287,
+          "fps": 119.1,
+          "p50": 8.3,
+          "p95": 9.3,
+          "max": 9.4,
+          "largos": 0
+        }
+      },
+      "chequeos": [
+        [
+          "LCP (pintura del contenido principal)",
+          "92 ms",
+          "< 1200 ms",
+          true
+        ],
+        [
+          "CLS (saltos de diseño)",
+          "0.000",
+          "< 0.05",
+          true
+        ],
+        [
+          "TBT (bloqueo del hilo, incluye cargar el 3D)",
+          "9 ms",
+          "< 100 ms",
+          true
+        ],
+        [
+          "Peso inicial transferido (sin el 3D)",
+          "112.2 KB",
+          "< 130 KB",
+          true
+        ],
+        [
+          "Peso del 3D (three.js, se baja después)",
+          "156.3 KB",
+          "< 180 KB",
+          true
+        ],
+        [
+          "Fluidez en reposo (cuadros/s de la página)",
+          "117.8",
+          "≥ 55",
+          true
+        ],
+        [
+          "Recorrido de la portada 3D (con efectos): p95 por cuadro",
+          "16.7 ms",
+          "< 25 ms",
+          true
+        ],
+        [
+          "Pasar el cursor por 18 días de la cuadrícula: p95 por cuadro",
+          "9.2 ms",
+          "< 25 ms",
+          true
+        ],
+        [
+          "Desplazamiento de la página: p95 por cuadro",
+          "9.1 ms",
+          "< 25 ms",
+          true
+        ],
+        [
+          "Cambio de mes (DOM): p95 por cuadro",
+          "8.6 ms",
+          "< 25 ms",
+          true
+        ],
+        [
+          "Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro",
+          "9.3 ms",
+          "< 25 ms",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "telefono",
+      "nombre": "Teléfono medio (CPU ×4, Slow 4G)",
+      "ctx": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 3,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "cpu": 4,
+      "red": {
+        "offline": false,
+        "latency": 150,
+        "downloadThroughput": 209715.2,
+        "uploadThroughput": 96000
+      },
+      "metas": {
+        "lcp": 2500,
+        "cls": 0.1,
+        "tbt": 300,
+        "inicialKB": 130,
+        "escenaKB": 180,
+        "fpsReposo": 50,
+        "p95": 34
+      },
+      "carga": {
+        "fcp": 400,
+        "lcp": 484,
+        "cls": 0,
+        "tbt": 74,
+        "tareasLargas": 3,
+        "escenaLista": 1866.2999999523163,
+        "inicialKB": 112.1796875,
+        "escenaKB": 156.349609375,
+        "peticiones": 6,
+        "heapMB": 9.5367431640625
+      },
+      "listaMuro": 2051,
+      "gpu": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+        "dpr": 1.5,
+        "dibujados": 346,
+        "nivel": "medio",
+        "mes": 3,
+        "efectos": [
+          "bloom",
+          "viñeta"
+        ],
+        "planicie": {
+          "arboles": 28,
+          "arbustos": 42,
+          "zacate": 252,
+          "flores": 216,
+          "piedras": 30,
+          "tramosCerca": 60,
+          "carretas": 2,
+          "mariposas": 6,
+          "riachuelos": 2
+        },
+        "llamadas": 1,
+        "triangulos": 1
+      },
+      "fluidez": {
+        "reposo": {
+          "cuadros": 359,
+          "fps": 119.5,
+          "p50": 8.3,
+          "p95": 9.1,
+          "max": 9.4,
+          "largos": 0
+        },
+        "vuelos": {
+          "cuadros": 1079,
+          "fps": 119.8,
+          "p50": 8.3,
+          "p95": 9.2,
+          "max": 9.4,
+          "largos": 0
+        },
+        "desplazar": {
+          "cuadros": 311,
+          "fps": 119.5,
+          "p50": 8.3,
+          "p95": 9.2,
+          "max": 9.4,
+          "largos": 0
+        },
+        "cambioMes": {
+          "cuadros": 435,
+          "fps": 118.2,
+          "p50": 8.3,
+          "p95": 9.2,
+          "max": 51,
+          "largos": 0.2
+        },
+        "hoja": {
+          "cuadros": 286,
+          "fps": 119.1,
+          "p50": 8.3,
+          "p95": 9.2,
+          "max": 16.9,
+          "largos": 0
+        }
+      },
+      "chequeos": [
+        [
+          "LCP (pintura del contenido principal)",
+          "484 ms",
+          "< 2500 ms",
+          true
+        ],
+        [
+          "CLS (saltos de diseño)",
+          "0.000",
+          "< 0.1",
+          true
+        ],
+        [
+          "TBT (bloqueo del hilo, incluye cargar el 3D)",
+          "74 ms",
+          "< 300 ms",
+          true
+        ],
+        [
+          "Peso inicial transferido (sin el 3D)",
+          "112.2 KB",
+          "< 130 KB",
+          true
+        ],
+        [
+          "Peso del 3D (three.js, se baja después)",
+          "156.3 KB",
+          "< 180 KB",
+          true
+        ],
+        [
+          "Fluidez en reposo (cuadros/s de la página)",
+          "119.5",
+          "≥ 50",
+          true
+        ],
+        [
+          "Recorrido de la portada 3D (con efectos): p95 por cuadro",
+          "9.2 ms",
+          "< 34 ms",
+          true
+        ],
+        [
+          "Desplazamiento de la página: p95 por cuadro",
+          "9.2 ms",
+          "< 34 ms",
+          true
+        ],
+        [
+          "Cambio de mes (DOM): p95 por cuadro",
+          "9.2 ms",
+          "< 34 ms",
+          true
+        ],
+        [
+          "Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro",
+          "9.2 ms",
+          "< 34 ms",
+          true
+        ]
+      ]
+    }
+  ]
+}

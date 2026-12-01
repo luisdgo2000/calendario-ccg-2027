@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-CR" data-escena="__ESCENA_URL__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programación CCG 2027</title>
+<meta name="description" content="Todos los eventos de la iglesia CCG en 2027, mes a mes: cultos, semanas de oración, semanas libres, ayunos y las actividades de cada ministerio.">
+<meta name="theme-color" content="#EEF2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1410" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:title" content="Programación CCG 2027">
+<meta property="og:description" content="Todos los eventos de la iglesia, mes a mes. Busca un evento y guárdalo en tu calendario.">
+__OG_IMAGEN__
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="__FAVICON__">
+__APPLE_ICON__
+__PRECARGAS__
+<style>__CSS__</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">__ICONOS__</svg>
+<a class="saltar" href="#calendario">Saltar al calendario</a>
+
+<header class="cabecera">
+  <a class="marca-ccg" href="#" aria-label="CCG, Programación 2027">__ICONO_PLANTA__<span>CCG</span></a>
+  <button class="btn-icono" data-accion="compartir-pagina" aria-label="Compartir esta página">__ICONO_COMPARTIR__</button>
+</header>
+
+<main>
+  <section class="portada" aria-labelledby="titulo">
+    <div class="campo" aria-hidden="true"><canvas id="escena"></canvas></div>
+    <div class="portada-texto portada-entra">
+      <h1 class="titulo" id="titulo"><span class="t1">Programación</span><span class="t2">2027</span></h1>
+      <p class="bajada">Todos los eventos de la iglesia, mes a mes. Los horarios están por confirmar.</p>
+      <div class="acciones">
+        <a class="btn btn-pri" href="#calendario">Ver calendario</a>
+        <button class="btn btn-sec" data-accion="ics-anio">__ICONO_CAL__Agregar todo a mi calendario</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="proximo" id="proximo" aria-live="polite">__PROXIMO__</section>
+
+  <nav class="barra-meses" aria-label="Meses">
+    <div class="barra-meses-int">
+      <div class="meses-lista">__BOTONES_MESES__</div>
+      <button class="buscar-btn" data-accion="buscar">__ICONO_BUSCAR__Buscar <kbd aria-hidden="true">/</kbd></button>
+    </div>
+  </nav>
+
+  <section class="calendario" id="calendario" aria-label="Calendario del mes">__MES__</section>
+
+  <footer class="pie">
+    <div class="pie-int">
+      <section><h2>Nuestra visión</h2><p>__VISION__</p></section>
+      <section><h2>Nuestra misión</h2><p>__MISION__</p></section>
+      <div class="pie-cierre">
+        <button class="btn btn-pri" data-accion="ics-anio">__ICONO_CAL__Agregar todo a mi calendario</button>
+        <p class="pie-nota">Horarios por confirmar. Basado en la Programación 2027 de la iglesia CCG. Actualizado el __ACTUALIZADO__.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<nav class="barra-movil" id="barra-movil" aria-label="Cambiar de mes">
+  <button class="btn-icono" id="movil-ant" data-accion="mes-ant" aria-label="Mes anterior">__ICONO_ANT__</button>
+  <button class="movil-mes" data-accion="selector" aria-label="Elegir mes"><span id="movil-mes-t">Enero</span></button>
+  <button class="btn-icono" id="movil-sig" data-accion="mes-sig" aria-label="Mes siguiente">__ICONO_SIG__</button>
+  <button class="btn-icono movil-buscar" data-accion="buscar" aria-label="Buscar un evento">__ICONO_BUSCAR__</button>
+</nav>
+
+<dialog class="capa" id="hoja" aria-labelledby="hoja-t">
+  <div class="velo" data-cerrar-velo></div>
+  <div class="hoja-panel">
+    <div class="hoja-arrastre">
+      <button class="hoja-volver" id="hoja-volver" hidden>__ICONO_ANT__Volver</button>
+      <button class="btn-icono cerrar" data-cerrar aria-label="Cerrar">__ICONO_X__</button>
+    </div>
+    <div class="hoja-contenido" id="hoja-contenido"></div>
+  </div>
+</dialog>
+
+<dialog class="capa" id="buscador" aria-labelledby="busca-l">
+  <div class="velo" data-cerrar-velo></div>
+  <div class="hoja-panel panel-busca">
+    <div class="hoja-arrastre"><button class="btn-icono cerrar" data-cerrar aria-label="Cerrar la búsqueda">__ICONO_X__</button></div>
+    <div class="busca-campo">
+      <label for="busca-q" id="busca-l">Buscar en todo el año</label>
+      <div class="busca-entrada">__ICONO_BUSCAR__<input id="busca-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Por ejemplo: retiro, bautismos, jóvenes"></div>
+      <p class="busca-ayuda">Escribe al menos dos letras. Busca en los __TOTAL__ eventos y temporadas.</p>
+    </div>
+    <div class="hoja-contenido busca-res" id="busca-res"></div>
+  </div>
+</dialog>
+
+<dialog class="capa" id="selector" aria-labelledby="selector-t">
+  <div class="velo" data-cerrar-velo></div>
+  <div class="hoja-panel">
+    <div class="hoja-arrastre"><button class="btn-icono cerrar" data-cerrar aria-label="Cerrar">__ICONO_X__</button></div>
+    <div class="hoja-contenido">
+      <h2 class="hoja-titulo" id="selector-t">Elige un mes</h2>
+      <div id="selector-lista"></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="datos">__DATOS__</script>
+__ESCENA_INLINE__
+<script type="module">__APP__</script>
+</body>
+</html>
