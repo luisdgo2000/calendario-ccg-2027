@@ -9,11 +9,13 @@ Apps Script salen siempre de la misma fuente. Además:
 
 Uso:  python3 generar_web.py        (solo stdlib, Python 3.9+)
 """
+import base64
 import datetime as dt
 import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 import generar_script as gs
 
@@ -79,6 +81,21 @@ def versiculos():
     return out
 
 
+def suscripcion(cid):
+    """Direcciones para suscribirse al calendario público de Google. Rechaza la dirección secreta."""
+    cid = cid.strip()
+    if "private-" in cid or "/" in cid or ":" in cid:
+        raise SystemExit("GOOGLE_CALENDAR_ID debe ser solo el ID del calendario (sin la «dirección secreta»).")
+    if not re.match(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}$", cid):
+        raise SystemExit("GOOGLE_CALENDAR_ID no parece un ID de calendario: %r" % cid)
+    ics = "https://calendar.google.com/calendar/ical/%s/public/basic.ics" % urllib.parse.quote(cid, safe="")
+    return {
+        "ics": ics,                                   # Outlook, Mac y apps de Android sin Google
+        "webcal": "webcal://" + ics[len("https://"):],  # iPhone: abre el diálogo de suscripción
+        "google": "https://calendar.google.com/calendar/u/0?cid=" + base64.b64encode(cid.encode()).decode().rstrip("="),
+    }
+
+
 def main():
     config, rangos, dias, encargados = gs.leer()
     gs.validar(config, rangos, dias, encargados)
@@ -124,6 +141,7 @@ def main():
                    "versiculo": vers[m]} for m in range(1, 13)],
         "eventos": eventos,
         "periodos": periodos,
+        "suscripcion": suscripcion(config["GOOGLE_CALENDAR_ID"]),
         "vision": VISION,
         "mision": MISION,
     }

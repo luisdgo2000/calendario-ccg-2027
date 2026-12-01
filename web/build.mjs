@@ -52,7 +52,7 @@ async function css(enLinea) {
 }
 
 // ---------- Íconos (Phosphor, SVG de la librería) ----------
-const ICONOS = ['x', 'magnifying-glass', 'caret-left', 'caret-right', 'calendar-plus', 'share-network', 'list-bullets', 'squares-four', 'plant', 'arrow-right'];
+const ICONOS = ['x', 'magnifying-glass', 'caret-left', 'caret-right', 'calendar-plus', 'share-network', 'list-bullets', 'squares-four', 'plant', 'arrow-right', 'apple-logo', 'android-logo', 'desktop', 'copy'];
 const interior = async (n) => (await fs.readFile(path.join(NM, '@phosphor-icons/core/assets/regular', `${n}.svg`), 'utf8'))
   .replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 const simbolos = (await Promise.all(ICONOS.map(async (n) => `<symbol id="i-${n}" viewBox="0 0 256 256">${await interior(n)}</symbol>`))).join('');

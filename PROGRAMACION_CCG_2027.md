@@ -14,6 +14,7 @@ El generador lee esta tabla. Solo cambia la columna **Valor**.
 |---|---|---|
 | `YEAR` | `2027` | Año de la programación. |
 | `CALENDAR_NAME` | `Programación CCG 2027` | Calendario que se crea (o se reutiliza si ya existe con ese nombre). |
+| `GOOGLE_CALENDAR_ID` | `0318be90e884f4a56e24371423d4c5cbdd301f14752966bb7011f6d8927d9726@group.calendar.google.com` | ID **público** del calendario en Google (Configuración → Integrar el calendario). Con él la página arma los botones de suscripción. Nunca pegues aquí la «dirección secreta». |
 | `TIMEZONE` | `America/Costa_Rica` | Zona horaria de las horas de los eventos. |
 | `HORA_INICIO_ENTRE_SEMANA` | `19` | Lunes a viernes: el primer evento del día empieza a esta hora (7 p.m.). |
 | `HORA_INICIO_FIN_DE_SEMANA` | `10` | Sábado y domingo: el primer evento del día empieza a esta hora (10 a.m., como en 2026). |
@@ -384,11 +385,39 @@ Ya están cargados con la interpretación de la columna «Cómo quedó». Si alg
 
 ---
 
-## 6. Cómo cargarlo en Google Calendar
+## 6. Google Calendar: cargarlo, mantenerlo y compartirlo
 
-1. En <https://script.google.com> abre un proyecto (sirve el mismo de 2026) y pega **todo** `apps-script/CalendarioCCG2027.gs` en un archivo propio, por ejemplo «Calendario 2027». Puede convivir con el script de 2026: todo va dentro del objeto `CCG2027` y solo `vistaPreviaCCG2027`, `crearCalendarioCCG2027` y `borrarEventosCCG2027` son globales, así que no choca con su `YEAR` ni con su `CALENDAR_NAME`.
+### Primera carga
+
+1. En <https://script.google.com> abre un proyecto (sirve el mismo de 2026) y pega **todo** `apps-script/CalendarioCCG2027.gs` en un archivo propio, por ejemplo «Calendario 2027». Puede convivir con el script de 2026: todo va dentro del objeto `CCG2027` y solo `vistaPreviaCCG2027`, `crearCalendarioCCG2027`, `sincronizarCCG2027` y `borrarEventosCCG2027` son globales, así que no choca con su `YEAR` ni con su `CALENDAR_NAME`.
 2. En **Configuración del proyecto**, pon la zona horaria **(GMT-06:00) Hora central – Costa Rica**.
 3. Ejecuta `vistaPreviaCCG2027`: no escribe nada, solo lista en el registro lo que se va a crear. Revísalo.
 4. Ejecuta `crearCalendarioCCG2027`: crea el calendario «Programación CCG 2027» (si no existe) y los eventos. La primera vez Google pide permisos de Calendar.
 5. Si se corta por el límite de 6 minutos de Apps Script, vuelve a ejecutarlo: no duplica, y retoma donde quedó.
-6. Para rehacer la carga después de corregir algo: ejecuta `borrarEventosCCG2027` (borra **solo** los eventos que creó este script, que van marcados) y luego `crearCalendarioCCG2027`.
+
+### Cada cambio (sin tocar los teléfonos de nadie)
+
+1. Edita este Markdown y corre `python3 generar_script.py`.
+2. Pega el `apps-script/CalendarioCCG2027.gs` nuevo en el mismo archivo de Apps Script (reemplaza todo).
+3. Ejecuta `sincronizarCCG2027`: crea lo nuevo, borra lo que ya no está y actualiza descripciones. No toca los eventos agregados a mano. Quien esté suscrito ve el cambio solo.
+4. Actualiza la página: `cd web && npm run publicar` y sube los cambios a `main`.
+
+`borrarEventosCCG2027` queda para empezar de cero (borra **solo** lo que creó el script).
+
+### Hacer público el calendario (una sola vez)
+
+Para que la gente se pueda suscribir, el calendario tiene que ser público:
+
+1. Abre <https://calendar.google.com> en una computadora y entra a **Configuración** (el engranaje).
+2. A la izquierda, en **Configuración de mis calendarios**, elige **Programación CCG 2027**.
+3. En **Permisos de acceso a los eventos**, marca **Hacer que esté disponible públicamente** y elige **Ver todos los detalles del evento**.
+
+La página arma sus botones de suscripción con `GOOGLE_CALENDAR_ID` (sección 1). Usa siempre la **dirección pública**; la «dirección secreta en formato iCal» no se comparte.
+
+### Cómo se suscribe la gente
+
+En la página, el botón **Suscribirme al calendario** abre una guía que reconoce el dispositivo. El enlace directo a la guía es `https://luisdgo2000.github.io/calendario-ccg-2027/#suscribirse`, para mandarlo por WhatsApp.
+
+- **iPhone:** un botón abre el diálogo de suscripción del Calendario (`webcal://`). Se oculta o se quita desde **Calendarios**.
+- **Android:** un botón agrega el calendario a la cuenta de Google y pasa solo a la app Google Calendar (y al calendario de Samsung si la cuenta está en el teléfono). Google no permite suscribirse desde la app, por eso se hace con el enlace.
+- **Computadora, Outlook, Mac:** botón de Google Calendar o la dirección pública para copiar.

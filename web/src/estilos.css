@@ -505,6 +505,37 @@ dialog.capa::backdrop { background: transparent; }
 .sel-c { font-size: 0.85rem; opacity: 0.8; }
 
 /* Aviso y tooltip del 3D */
+/* ---------- Guía de suscripción ---------- */
+.sus-lead { color: var(--tinta-2); font-size: 1.05rem; margin-top: -4px; }
+.sus-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: var(--superficie-2); }
+.sus-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 8px; border-radius: 999px; font-weight: 700; color: var(--tinta-2);
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--ease-out); }
+.sus-tab:active { transform: scale(0.96); }
+.sus-tab[aria-pressed="true"] { background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra); }
+.sus-panel { display: grid; gap: 14px; }
+.sus-panel[hidden] { display: none; }
+.sus-boton { width: 100%; min-height: 58px; font-size: 1.125rem; white-space: normal; text-align: center; text-decoration: none; }
+.pasos { display: grid; gap: 12px; }
+.pasos li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.paso-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--hoja); color: var(--suelo); font: 800 1.05rem/1 var(--display); }
+.pasos p { padding-top: 4px; line-height: 1.5; }
+.tecla { padding: 1px 8px; border-radius: 999px; background: var(--superficie-2); box-shadow: inset 0 0 0 1px var(--linea-fuerte); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sus-nota, .sus-horas { color: var(--tinta-2); font-size: 0.95rem; }
+.sus-horas { padding: 12px 14px; border-radius: var(--r); background: color-mix(in oklab, var(--paja) 14%, var(--superficie)); color: var(--tinta); }
+.sus-mas { border-top: 1px solid var(--linea); }
+.sus-mas summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-weight: 700; cursor: pointer; list-style: none; }
+.sus-mas summary::-webkit-details-marker { display: none; }
+.sus-flecha { transition: transform 200ms var(--ease-out); color: var(--tinta-2); }
+.sus-mas[open] .sus-flecha { transform: rotate(90deg); }
+.sus-mas-cuerpo { display: grid; gap: 12px; padding-bottom: 14px; }
+.sus-direccion { display: grid; gap: 8px; padding: 12px; border-radius: var(--r); background: var(--superficie-2); }
+.sus-direccion code { font-size: 0.8rem; line-height: 1.4; word-break: break-all; color: var(--tinta-2); }
+.sus-copiar { justify-self: start; min-height: 44px; }
+.sus-compartir { justify-self: start; }
+.hoja-sus { color: var(--tinta-2); font-size: 0.95rem; }
+.enlace { color: var(--hoja); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; min-height: 44px; }
+@media (hover: hover) and (pointer: fine) { .sus-tab[aria-pressed="false"]:hover { color: var(--tinta); } .enlace:hover { color: var(--tinta); } }
+
 .aviso {
   position: fixed; z-index: 40; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px); opacity: 0;
   background: var(--tinta); color: var(--suelo); padding: 12px 18px; border-radius: 999px; font-weight: 700; pointer-events: none;

@@ -46,6 +46,7 @@ npm test               # pruebas funcionales y de velocidad → pruebas/resultad
 
 ## Pruebas
 
-- `pruebas/funcional.mjs`: datos completos por mes en agenda y cuadrícula, búsqueda, filtros, teclado, enlaces, archivos .ics válidos, teléfono de 320 a 414 px, arrastrar para cerrar, movimiento reducido, sin WebGL, WebGL por software, archivo único y accesibilidad con axe-core (claro, oscuro y con diálogos abiertos).
+- `pruebas/apps-script.mjs`: el Apps Script contra un Google Calendar simulado (primera carga, sincronización que solo toca lo que cambió, sin tocar eventos agregados a mano).
+- `pruebas/funcional.mjs`: datos completos por mes en agenda y cuadrícula, búsqueda, filtros, teclado, enlaces, archivos .ics válidos, teléfono de 320 a 414 px, arrastrar para cerrar, movimiento reducido, sin WebGL, WebGL por software, archivo único, guía de suscripción (iPhone, Android y computadora, sin la dirección secreta) y accesibilidad con axe-core (claro, oscuro y con diálogos abiertos).
 - `pruebas/rendimiento.mjs`: LCP, CLS, TBT, peso transferido y fluidez (cuadros por segundo y p95) en escritorio y en un teléfono medio emulado (CPU ×4, red Slow 4G).
 - `pruebas/lighthouse.mjs`: Lighthouse de Google. En la máquina donde se hizo no logró controlar el Chrome de Playwright (se cuelga incluso con una página vacía); con un Chrome normal instalado debería funcionar (`CHROME_PATH=... npm run lighthouse`).

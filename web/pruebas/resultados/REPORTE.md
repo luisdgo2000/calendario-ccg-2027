@@ -1,8 +1,8 @@
 # Reporte de pruebas · Calendario CCG 2027
 
-Generado: 1/12/2026, 2:33:41 p. m.. Navegador: Chromium (Playwright 1.61) con GPU real.
+Generado: 1/12/2026, 4:49:14 p. m.. Navegador: Chromium (Playwright 1.61) con GPU real.
 
-## Pruebas funcionales: 70/70 pasan
+## Pruebas funcionales: 82/82 pasan
 
 | Grupo | Prueba | Resultado |
 |---|---|---|
@@ -28,9 +28,15 @@ Generado: 1/12/2026, 2:33:41 p. m.. Navegador: Chromium (Playwright 1.61) con GP
 | Detalle | Desde la lista del día se entra al evento y aparece «Volver» | Pasa |
 | Detalle | El culto de las 6 p.m. muestra su hora real | Pasa |
 | Navegación | El enlace #setiembre abre setiembre | Pasa |
-| Calendario | .ics del año: 353 eventos | Pasa |
-| Calendario | .ics del año: los cultos de las 6 p.m. llevan hora y zona de Costa Rica | Pasa |
 | Calendario | .ics válido: líneas de 75 octetos o menos y fin de línea CRLF | Pasa |
+| Suscripción | Ya no se ofrece descargar el año entero (llenaba el teléfono de eventos de todo el día) | Pasa |
+| Suscripción | «Suscribirme al calendario» abre la guía y deja el enlace #suscribirse para compartirla | Pasa |
+| Suscripción | En computadora abre la pestaña Computadora con el botón de Google Calendar | Pasa |
+| Suscripción | El botón de Google lleva el ID público del calendario | Pasa |
+| Suscripción | «Copiar dirección» copia la dirección pública .ics | Pasa |
+| Suscripción | Las pestañas cambian de dispositivo | Pasa |
+| Accesibilidad | axe-core sin fallas graves (guía de suscripción) | Pasa |
+| Suscripción | La página nunca incluye la dirección secreta del calendario | Pasa |
 | Contenido | Ningún guion largo (— o –) en el texto visible | Pasa |
 | Accesibilidad | axe-core sin fallas graves (escritorio, modo claro) | Pasa |
 | Carga | Sin errores de JavaScript en escritorio | Pasa |
@@ -53,6 +59,12 @@ Generado: 1/12/2026, 2:33:41 p. m.. Navegador: Chromium (Playwright 1.61) con GP
 | Cierre | escritorio, actividad desde la búsqueda: la X cierra, el velo solo se aclara y la ficha se desvanece sin estirarse | Pasa |
 | Cierre | teléfono, actividad de la agenda: la X cierra, el velo solo se aclara y la ficha se desvanece sin estirarse | Pasa |
 | Portada | La planicie tiene árboles, arbustos, zacate, flores, piedras, cerca, carretas, mariposas y riachuelos | Pasa |
+| Suscripción | En iPhone abre su pestaña y el botón correcto (webcal://) | Pasa |
+| Suscripción | En iPhone la guía tiene pasos numerados, ayuda y cómo quitarlo | Pasa |
+| Suscripción | En Android abre su pestaña y el botón correcto (Google Calendar) | Pasa |
+| Suscripción | En Android la guía tiene pasos numerados, ayuda y cómo quitarlo | Pasa |
+| Suscripción | dist/index.html no contiene la dirección secreta | Pasa |
+| Suscripción | dist/calendario-ccg-2027.html no contiene la dirección secreta | Pasa |
 | Carga | En una pantalla baja (1280×640) la página arranca arriba, sin desplazarse sola | Pasa |
 | Accesibilidad | axe-core sin fallas graves (modo oscuro) | Pasa |
 | Tema | Cambiar de oscuro a claro con la página abierta no da errores | Pasa |
@@ -81,53 +93,53 @@ Generado: 1/12/2026, 2:33:41 p. m.. Navegador: Chromium (Playwright 1.61) con GP
 
 | Métrica | Resultado | Meta | |
 |---|---|---|---|
-| LCP (pintura del contenido principal) | 92 ms | < 1200 ms | Pasa |
+| LCP (pintura del contenido principal) | 88 ms | < 1200 ms | Pasa |
 | CLS (saltos de diseño) | 0.000 | < 0.05 | Pasa |
-| TBT (bloqueo del hilo, incluye cargar el 3D) | 9 ms | < 100 ms | Pasa |
-| Peso inicial transferido (sin el 3D) | 112.2 KB | < 130 KB | Pasa |
+| TBT (bloqueo del hilo, incluye cargar el 3D) | 12 ms | < 100 ms | Pasa |
+| Peso inicial transferido (sin el 3D) | 115.8 KB | < 130 KB | Pasa |
 | Peso del 3D (three.js, se baja después) | 156.3 KB | < 180 KB | Pasa |
-| Fluidez en reposo (cuadros/s de la página) | 117.8 | ≥ 55 | Pasa |
+| Fluidez en reposo (cuadros/s de la página) | 119.6 | ≥ 55 | Pasa |
 | Recorrido de la portada 3D (con efectos): p95 por cuadro | 16.7 ms | < 25 ms | Pasa |
 | Pasar el cursor por 18 días de la cuadrícula: p95 por cuadro | 9.2 ms | < 25 ms | Pasa |
-| Desplazamiento de la página: p95 por cuadro | 9.1 ms | < 25 ms | Pasa |
-| Cambio de mes (DOM): p95 por cuadro | 8.6 ms | < 25 ms | Pasa |
-| Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro | 9.3 ms | < 25 ms | Pasa |
+| Desplazamiento de la página: p95 por cuadro | 9.3 ms | < 25 ms | Pasa |
+| Cambio de mes (DOM): p95 por cuadro | 9.1 ms | < 25 ms | Pasa |
+| Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro | 9 ms | < 25 ms | Pasa |
 
-FCP 92 ms · escena 3D lista a los 181 ms · 6 peticiones · memoria JS 9.5 MB · efectos de cámara: nivel alto (bloom, tilt-shift, viñeta, msaa) · resolución 1.75×.
+FCP 88 ms · escena 3D lista a los 186 ms · 6 peticiones · memoria JS 9.5 MB · efectos de cámara: nivel alto (bloom, tilt-shift, viñeta, msaa) · resolución 1.75×.
 
 | Escenario | Cuadros/s | p50 | p95 | Peor cuadro | Cuadros > 34 ms |
 |---|---|---|---|---|---|
-| Reposo en la portada | 117.8 | 8.3 ms | 10.4 ms | 11.5 ms | 0 % |
-| Recorrido de la portada | 110 | 8.3 ms | 16.7 ms | 17.7 ms | 0 % |
-| Cursor por la cuadrícula | 119.7 | 8.3 ms | 9.2 ms | 9.4 ms | 0 % |
-| Desplazar la página | 119 | 8.3 ms | 9.1 ms | 16.7 ms | 0 % |
-| Cambiar de mes | 119.4 | 8.3 ms | 8.6 ms | 9.3 ms | 0 % |
-| Abrir y cerrar una fecha | 119.1 | 8.3 ms | 9.3 ms | 9.4 ms | 0 % |
+| Reposo en la portada | 119.6 | 8.3 ms | 9.3 ms | 9.4 ms | 0 % |
+| Recorrido de la portada | 110.1 | 8.3 ms | 16.7 ms | 17.7 ms | 0 % |
+| Cursor por la cuadrícula | 119.3 | 8.3 ms | 9.2 ms | 9.4 ms | 0 % |
+| Desplazar la página | 118.9 | 8.3 ms | 9.3 ms | 16.6 ms | 0 % |
+| Cambiar de mes | 119.3 | 8.3 ms | 9.1 ms | 9.4 ms | 0 % |
+| Abrir y cerrar una fecha | 119.7 | 8.3 ms | 9 ms | 9.4 ms | 0 % |
 
 ## Teléfono medio (CPU ×4, Slow 4G): 10/10 metas cumplidas
 
 | Métrica | Resultado | Meta | |
 |---|---|---|---|
-| LCP (pintura del contenido principal) | 484 ms | < 2500 ms | Pasa |
+| LCP (pintura del contenido principal) | 496 ms | < 2500 ms | Pasa |
 | CLS (saltos de diseño) | 0.000 | < 0.1 | Pasa |
 | TBT (bloqueo del hilo, incluye cargar el 3D) | 74 ms | < 300 ms | Pasa |
-| Peso inicial transferido (sin el 3D) | 112.2 KB | < 130 KB | Pasa |
+| Peso inicial transferido (sin el 3D) | 115.8 KB | < 130 KB | Pasa |
 | Peso del 3D (three.js, se baja después) | 156.3 KB | < 180 KB | Pasa |
 | Fluidez en reposo (cuadros/s de la página) | 119.5 | ≥ 50 | Pasa |
 | Recorrido de la portada 3D (con efectos): p95 por cuadro | 9.2 ms | < 34 ms | Pasa |
-| Desplazamiento de la página: p95 por cuadro | 9.2 ms | < 34 ms | Pasa |
+| Desplazamiento de la página: p95 por cuadro | 9.1 ms | < 34 ms | Pasa |
 | Cambio de mes (DOM): p95 por cuadro | 9.2 ms | < 34 ms | Pasa |
-| Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro | 9.2 ms | < 34 ms | Pasa |
+| Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro | 9.3 ms | < 34 ms | Pasa |
 
-FCP 400 ms · escena 3D lista a los 1866 ms · 6 peticiones · memoria JS 9.5 MB · efectos de cámara: nivel medio (bloom, viñeta) · resolución 1.5×.
+FCP 404 ms · escena 3D lista a los 1882 ms · 6 peticiones · memoria JS 9.5 MB · efectos de cámara: nivel medio (bloom, viñeta) · resolución 1.5×.
 
 | Escenario | Cuadros/s | p50 | p95 | Peor cuadro | Cuadros > 34 ms |
 |---|---|---|---|---|---|
-| Reposo en la portada | 119.5 | 8.3 ms | 9.1 ms | 9.4 ms | 0 % |
+| Reposo en la portada | 119.5 | 8.3 ms | 9.2 ms | 9.4 ms | 0 % |
 | Recorrido de la portada | 119.8 | 8.3 ms | 9.2 ms | 9.4 ms | 0 % |
-| Desplazar la página | 119.5 | 8.3 ms | 9.2 ms | 9.4 ms | 0 % |
-| Cambiar de mes | 118.2 | 8.3 ms | 9.2 ms | 51 ms | 0.2 % |
-| Abrir y cerrar una fecha | 119.1 | 8.3 ms | 9.2 ms | 16.9 ms | 0 % |
+| Desplazar la página | 119.4 | 8.3 ms | 9.1 ms | 9.4 ms | 0 % |
+| Cambiar de mes | 117.7 | 8.3 ms | 9.2 ms | 50.2 ms | 0.2 % |
+| Abrir y cerrar una fecha | 118.1 | 8.3 ms | 9.3 ms | 33.4 ms | 0 % |
 
 ## Cómo leer esto
 

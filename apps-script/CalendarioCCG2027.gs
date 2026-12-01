@@ -10,11 +10,15 @@
  *   vistaPreviaCCG2027()     → solo lista en el registro lo que se crearía.
  *   crearCalendarioCCG2027() → crea el calendario (si falta) y los eventos.
  *                              No duplica: se puede ejecutar varias veces.
+ *   sincronizarCCG2027()     → deja el calendario igual al Markdown: crea lo nuevo, borra lo
+ *                              que ya no está y actualiza descripciones. Es la que se usa para
+ *                              cada cambio: los suscritos lo reciben solos.
  *   borrarEventosCCG2027()   → borra SOLO los eventos creados por este script.
  ************************************************************/
 
 function vistaPreviaCCG2027() { CCG2027.vistaPrevia(); }
 function crearCalendarioCCG2027() { CCG2027.crear(); }
+function sincronizarCCG2027() { CCG2027.sincronizar(); }
 function borrarEventosCCG2027() { CCG2027.borrar(); }
 
 const CCG2027 = (function () {
@@ -343,22 +347,70 @@ const CCG2027 = (function () {
       const e = plan[i];
       if (existentes.has(e.clave)) { omitidos++; continue; }
 
-      let ev;
-      if (e.todoElDia && e.finExclusivo) {
-        ev = calendar.createAllDayEvent(e.titulo, e.inicio, e.finExclusivo, { description: e.descripcion });
-      } else if (e.todoElDia) {
-        ev = calendar.createAllDayEvent(e.titulo, e.inicio, { description: e.descripcion });
-      } else {
-        ev = calendar.createEvent(e.titulo, e.inicio, e.fin, { description: e.descripcion });
-      }
-      ev.setTag(ETIQUETA, '1');
-      if (e.color) ev.setColor(e.color);
+      crearEvento_(calendar, e);
       existentes.add(e.clave);
       creados++;
       Utilities.sleep(PAUSA_MS);
     }
     Logger.log('Listo. Creados: ' + creados + '. Ya existían: ' + omitidos +
                '. Total del plan: ' + plan.length + ' en "' + CALENDAR_NAME + '".');
+  }
+
+  // Deja el calendario igual al plan del Markdown sin rehacerlo todo: solo toca lo que cambió.
+  // Nunca toca eventos agregados a mano (no llevan la etiqueta del script).
+  function sincronizar() {
+    revisarZonaHoraria_();
+    const inicioReloj = Date.now();
+    const calendar = getOrCreateCalendar_(CALENDAR_NAME);
+    const plan = planificar_();
+    const porClave = new Map(plan.map(function (e) { return [e.clave, e]; }));
+    const tz = Session.getScriptTimeZone();
+    const dia = function (d) { return Utilities.formatDate(d, tz, 'yyyy-MM-dd'); };
+    const vistos = new Set();
+    let borrados = 0, actualizados = 0, creados = 0;
+    const eventos = calendar.getEvents(new Date(YEAR, 0, 1), new Date(YEAR + 1, 0, 1));
+    for (let i = 0; i < eventos.length; i++) {
+      if (Date.now() - inicioReloj > LIMITE_MS) {
+        Logger.log('Pausa por tiempo. Vuelve a ejecutar sincronizarCCG' + YEAR + ' para terminar (sigue donde quedó).');
+        return;
+      }
+      const ev = eventos[i];
+      if (!ev.getTag(ETIQUETA)) continue;
+      const todo = ev.isAllDayEvent();
+      const clave = todo ? clave_(ev.getTitle(), true, ev.getAllDayStartDate()) : clave_(ev.getTitle(), false, ev.getStartTime());
+      const e = porClave.get(clave);
+      const finDistinto = e && (e.todoElDia
+        ? dia(ev.getAllDayEndDate()) !== dia(e.finExclusivo || new Date(e.inicio.getFullYear(), e.inicio.getMonth(), e.inicio.getDate() + 1))
+        : ev.getEndTime().getTime() !== e.fin.getTime());
+      if (!e || vistos.has(clave) || (e.todoElDia && finDistinto)) {
+        ev.deleteEvent(); borrados++; Utilities.sleep(PAUSA_MS); continue;   // ya no está, está repetido o cambió de días
+      }
+      vistos.add(clave);
+      let cambio = false;
+      if (finDistinto) { ev.setTime(e.inicio, e.fin); cambio = true; }
+      if ((ev.getDescription() || '') !== e.descripcion) { ev.setDescription(e.descripcion); cambio = true; }
+      if (cambio) { actualizados++; Utilities.sleep(PAUSA_MS); }
+    }
+    for (let i = 0; i < plan.length; i++) {
+      if (vistos.has(plan[i].clave)) continue;
+      if (Date.now() - inicioReloj > LIMITE_MS) {
+        Logger.log('Pausa por tiempo. Vuelve a ejecutar sincronizarCCG' + YEAR + ' para terminar (sigue donde quedó).');
+        return;
+      }
+      crearEvento_(calendar, plan[i]); creados++; Utilities.sleep(PAUSA_MS);
+    }
+    Logger.log('Sincronizado. Creados: ' + creados + '. Actualizados: ' + actualizados + '. Borrados: ' + borrados +
+               '. Total del plan: ' + plan.length + '. Los suscritos verán los cambios solos.');
+  }
+
+  function crearEvento_(calendar, e) {
+    let ev;
+    if (e.todoElDia && e.finExclusivo) ev = calendar.createAllDayEvent(e.titulo, e.inicio, e.finExclusivo, { description: e.descripcion });
+    else if (e.todoElDia) ev = calendar.createAllDayEvent(e.titulo, e.inicio, { description: e.descripcion });
+    else ev = calendar.createEvent(e.titulo, e.inicio, e.fin, { description: e.descripcion });
+    ev.setTag(ETIQUETA, '1');
+    if (e.color) ev.setColor(e.color);
+    return ev;
   }
 
   function borrar() {
@@ -414,6 +466,10 @@ const CCG2027 = (function () {
 
     let cursor = base * 60;
     const out = [];
+    // Quien se suscriba verá estos bloques como horas: la descripción aclara que son de referencia.
+    const notaHora = (dow === 0 || dow === 6)
+      ? 'Hora por confirmar (la hora que ves es de referencia). '
+      : 'Hora por confirmar: actividad de noche (la hora que ves es de referencia). ';
     items.forEach(function (it) {
       const titulo = typeof it === 'string' ? it : it.t;
       if (typeof it === 'object' && it.todoElDia) {
@@ -443,7 +499,7 @@ const CCG2027 = (function () {
       const inicio = fechaHora_(fecha, ini);
       out.push({ titulo: titulo, todoElDia: false, inicio: inicio, fin: fechaHora_(fecha, fin),
                  etiquetaFecha: fecha + ' ' + hhmm_(ini) + '–' + hhmm_(fin),
-                 descripcion: descripcion_(fecha), clave: clave_(titulo, false, inicio) });
+                 descripcion: (typeof it === 'object' && it.hora ? '' : notaHora) + descripcion_(fecha), clave: clave_(titulo, false, inicio) });
     });
     return out;
   }
@@ -520,5 +576,5 @@ const CCG2027 = (function () {
     }
   }
 
-  return { vistaPrevia: vistaPrevia, crear: crear, borrar: borrar };
+  return { vistaPrevia: vistaPrevia, crear: crear, sincronizar: sincronizar, borrar: borrar };
 })();

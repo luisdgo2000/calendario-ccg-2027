@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-01T20:41:31.588Z",
-  "total": 70,
+  "fecha": "2026-12-01T22:46:56.478Z",
+  "total": 82,
   "fallas": 0,
   "pruebas": [
     {
@@ -137,19 +137,55 @@
     },
     {
       "grupo": "Calendario",
-      "nombre": ".ics del año: 353 eventos",
-      "ok": true,
-      "detalle": ""
-    },
-    {
-      "grupo": "Calendario",
-      "nombre": ".ics del año: los cultos de las 6 p.m. llevan hora y zona de Costa Rica",
-      "ok": true,
-      "detalle": ""
-    },
-    {
-      "grupo": "Calendario",
       "nombre": ".ics válido: líneas de 75 octetos o menos y fin de línea CRLF",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "Ya no se ofrece descargar el año entero (llenaba el teléfono de eventos de todo el día)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "«Suscribirme al calendario» abre la guía y deja el enlace #suscribirse para compartirla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "En computadora abre la pestaña Computadora con el botón de Google Calendar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "El botón de Google lleva el ID público del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "«Copiar dirección» copia la dirección pública .ics",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "Las pestañas cambian de dispositivo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Accesibilidad",
+      "nombre": "axe-core sin fallas graves (guía de suscripción)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "La página nunca incluye la dirección secreta del calendario",
       "ok": true,
       "detalle": ""
     },
@@ -223,7 +259,7 @@
       "grupo": "Ficha",
       "nombre": "Al cerrar con el botón, la ficha vuelve encogiéndose hacia el día",
       "ok": true,
-      "detalle": "30 cuadros, mínimo 233 px"
+      "detalle": "28 cuadros, mínimo 233 px"
     },
     {
       "grupo": "Ficha",
@@ -259,13 +295,13 @@
       "grupo": "Cierre",
       "nombre": "escritorio, día de la cuadrícula: la X cierra, el velo solo se aclara y la ficha se desvanece sin estirarse",
       "ok": true,
-      "detalle": "cerró en el cuadro 27; velo que vuelve a oscurecer: no; se estira: no; último cuadro velo 0.04 / ficha 0.00"
+      "detalle": "cerró en el cuadro 28; velo que vuelve a oscurecer: no; se estira: no; último cuadro velo 0.04 / ficha 0.00"
     },
     {
       "grupo": "Cierre",
       "nombre": "escritorio, actividad de la agenda: la X cierra, el velo solo se aclara y la ficha se desvanece sin estirarse",
       "ok": true,
-      "detalle": "cerró en el cuadro 29; velo que vuelve a oscurecer: no; se estira: no; último cuadro velo 0.00 / ficha 0.00"
+      "detalle": "cerró en el cuadro 27; velo que vuelve a oscurecer: no; se estira: no; último cuadro velo 0.04 / ficha 0.00"
     },
     {
       "grupo": "Cierre",
@@ -284,6 +320,42 @@
       "nombre": "La planicie tiene árboles, arbustos, zacate, flores, piedras, cerca, carretas, mariposas y riachuelos",
       "ok": true,
       "detalle": "arboles 46, arbustos 70, zacate 420, flores 360, piedras 50, tramosCerca 60, carretas 2, mariposas 10, riachuelos 2"
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "En iPhone abre su pestaña y el botón correcto (webcal://)",
+      "ok": true,
+      "detalle": "iPhone · webcal://calendar.google.com/calendar/ical/0318b…"
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "En iPhone la guía tiene pasos numerados, ayuda y cómo quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "En Android abre su pestaña y el botón correcto (Google Calendar)",
+      "ok": true,
+      "detalle": "Android · https://calendar.google.com/calendar/u/0?cid=MDM…"
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "En Android la guía tiene pasos numerados, ayuda y cómo quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "dist/index.html no contiene la dirección secreta",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "dist/calendario-ccg-2027.html no contiene la dirección secreta",
+      "ok": true,
+      "detalle": ""
     },
     {
       "grupo": "Carga",

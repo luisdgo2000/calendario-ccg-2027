@@ -3,6 +3,24 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [SemVer](https://semver.org/lang/es/).
 
+## [1.1.0] - 2026-12-01
+
+### Agregado
+
+- Suscripción al calendario de Google desde la página: guía «El calendario en tu teléfono» que reconoce iPhone, Android o computadora, con un botón por dispositivo, pasos simples, plan B y cómo ocultarlo o quitarlo. Enlace directo `#suscribirse` para compartir.
+- `GOOGLE_CALENDAR_ID` en la configuración del Markdown; el generador rechaza la dirección secreta.
+- `sincronizarCCG2027` en el Apps Script: deja Google Calendar igual al Markdown tocando solo lo que cambió.
+- Los eventos con hora de referencia dicen «Hora por confirmar» en su descripción.
+- Pruebas del Apps Script con un calendario simulado y pruebas de la suscripción.
+
+### Cambiado
+
+- «Agregar todo a mi calendario» (descarga del año, que no se actualizaba y llenaba el teléfono de eventos de todo el día) pasa a «Suscribirme al calendario».
+
+### Corregido
+
+- Al cerrar una actividad ya no hay tirón ni destello oscuro; en el teléfono la X vuelve a cerrar la ficha.
+
 ## [1.0.0] - 2026-12-01
 
 ### Agregado

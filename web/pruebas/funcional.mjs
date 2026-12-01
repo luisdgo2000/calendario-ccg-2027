@@ -115,13 +115,32 @@ async function axe(page, etiqueta) {
   await page.goto(url + HOY + '#setiembre');
   ok('Navegación', 'El enlace #setiembre abre setiembre', (await page.locator('.mes-nombre').innerText()).startsWith('Setiembre'));
 
-  // .ics del año completo
-  const [descarga2] = await Promise.all([page.waitForEvent('download'), page.locator('.portada [data-accion="ics-anio"]').click()]);
-  const ics = await fs.readFile(await descarga2.path(), 'utf8');
-  const lineas = ics.split('\r\n');
-  ok('Calendario', `.ics del año: ${datos.eventos.length + datos.periodos.length} eventos`, (ics.match(/BEGIN:VEVENT/g) || []).length === datos.eventos.length + datos.periodos.length);
-  ok('Calendario', '.ics del año: los cultos de las 6 p.m. llevan hora y zona de Costa Rica', (ics.match(/DTSTART;TZID=America\/Costa_Rica:\d{8}T180000/g) || []).length === datos.eventos.filter((e) => e.h).length);
-  ok('Calendario', '.ics válido: líneas de 75 octetos o menos y fin de línea CRLF', lineas.every((l) => Buffer.byteLength(l) <= 75) && !/[^\r]\n/.test(ics));
+  // .ics de un evento: formato válido
+  const lineas1 = ics1.split('\r\n');
+  ok('Calendario', '.ics válido: líneas de 75 octetos o menos y fin de línea CRLF', lineas1.every((l) => Buffer.byteLength(l) <= 75) && !/[^\r]\n/.test(ics1));
+
+  // Suscripción al calendario (computadora): sin descarga del año, guía con Google Calendar y dirección para copiar
+  ok('Suscripción', 'Ya no se ofrece descargar el año entero (llenaba el teléfono de eventos de todo el día)', (await page.locator('[data-accion="ics-anio"]').count()) === 0);
+  await page.goto(url + HOY);
+  await page.locator('.portada [data-accion="suscribir"]').click();
+  await page.locator('#hoja[data-estado="abierto"]').waitFor();
+  await page.waitForTimeout(700);
+  const sus = datos.suscripcion;
+  ok('Suscripción', '«Suscribirme al calendario» abre la guía y deja el enlace #suscribirse para compartirla',
+    (await page.locator('#hoja-t').innerText()).includes('El calendario en tu teléfono') && new URL(page.url()).hash === '#suscribirse');
+  ok('Suscripción', 'En computadora abre la pestaña Computadora con el botón de Google Calendar',
+    (await page.locator('.sus-tab[aria-pressed="true"]').innerText()).trim() === 'Computadora' && (await page.locator('.sus-panel:not([hidden]) .sus-boton').getAttribute('href')) === sus.google);
+  ok('Suscripción', 'El botón de Google lleva el ID público del calendario', Buffer.from(new URL(sus.google).searchParams.get('cid'), 'base64').toString() === '0318be90e884f4a56e24371423d4c5cbdd301f14752966bb7011f6d8927d9726@group.calendar.google.com');
+  await page.locator('.sus-panel:not([hidden]) details summary').first().click();
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.locator('.sus-panel:not([hidden]) [data-accion="copiar-ics"]').click();
+  ok('Suscripción', '«Copiar dirección» copia la dirección pública .ics', (await page.evaluate(() => navigator.clipboard.readText())) === sus.ics && sus.ics.endsWith('/public/basic.ics'));
+  await page.locator('.sus-tab[data-sus="android"]').click();
+  ok('Suscripción', 'Las pestañas cambian de dispositivo', await page.locator('#sus-android').isVisible() && !(await page.locator('#sus-computadora').isVisible()));
+  await page.waitForTimeout(300);
+  await axe(page, 'guía de suscripción');
+  const html = await page.content();
+  ok('Suscripción', 'La página nunca incluye la dirección secreta del calendario', !html.includes('private-'));
 
   // Texto visible sin guiones largos y sin errores
   const visible = await page.evaluate(() => document.body.innerText);
@@ -269,6 +288,29 @@ async function axe(page, etiqueta) {
     pl.arboles >= 40 && pl.arbustos >= 60 && pl.zacate >= 400 && pl.flores >= 300 && pl.piedras >= 40 && pl.tramosCerca > 40 && pl.carretas === 2 && pl.mariposas >= 8 && pl.riachuelos === 2,
     Object.entries(pl).map(([k, v]) => `${k} ${v}`).join(', '));
   await ctx.close();
+}
+
+// ---------- Suscripción en iPhone y Android (con su navegador real) ----------
+{
+  const UA = {
+    iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+    android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+  };
+  for (const [disp, nombre, esperado] of [['iphone', 'iPhone', datos.suscripcion.webcal], ['android', 'Android', datos.suscripcion.google]]) {
+    const { ctx, page, errores } = await pagina({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: UA[disp] });
+    await page.goto(url + HOY + '#suscribirse');
+    await page.locator('#hoja[open]').waitFor();
+    const activa = (await page.locator('.sus-tab[aria-pressed="true"]').innerText()).trim();
+    const href = await page.locator('.sus-panel:not([hidden]) .sus-boton').getAttribute('href');
+    ok('Suscripción', `En ${nombre} abre su pestaña y el botón correcto (${disp === 'iphone' ? 'webcal://' : 'Google Calendar'})`, activa === nombre && href === esperado, `${activa} · ${href.slice(0, 48)}…`);
+    ok('Suscripción', `En ${nombre} la guía tiene pasos numerados, ayuda y cómo quitarlo`,
+      (await page.locator('.sus-panel:not([hidden]) .pasos li').count()) >= 3 && (await page.locator('.sus-panel:not([hidden]) details').count()) >= 2 && errores.length === 0);
+    await ctx.close();
+  }
+  for (const f of ['dist/index.html', 'dist/calendario-ccg-2027.html']) {
+    const txt = await fs.readFile(path.join(WEB, f), 'utf8');
+    ok('Suscripción', `${f} no contiene la dirección secreta`, !txt.includes('private-'));
+  }
 }
 
 // ---------- Pantalla baja: la página no debe moverse sola al cargar ----------

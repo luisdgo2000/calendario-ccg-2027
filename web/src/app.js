@@ -1,8 +1,8 @@
 import {
-  indexar, htmlMes, htmlProximo, htmlEvento, htmlPeriodo, htmlDia, htmlResultados, htmlSelector,
+  indexar, htmlMes, htmlProximo, htmlEvento, htmlPeriodo, htmlDia, htmlResultados, htmlSelector, htmlSuscripcion,
   MESES, DIAS_CORTO, partes, diaSemana, normalizar,
 } from './render.js';
-import { icsDe, icsAnio } from './ics.js';
+import { icsDe } from './ics.js';
 // Motion: animaciones con resorte por hardware (versión mini, ~3 KB + resorte ~2 KB).
 import { animate } from 'motion/mini';
 import { spring } from 'motion';
@@ -26,6 +26,14 @@ const hoy = (() => {
 })();
 const mesInicial = hoy < `${ANIO}-01-01` ? 1 : hoy > `${ANIO}-12-31` ? 12 : partes(hoy).m;
 const slug = (m) => normalizar(MESES[m - 1]);
+
+// Dispositivo, para abrir la guía de suscripción en la pestaña correcta.
+const dispositivo = (() => {
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iphone';
+  if (/Android/.test(ua)) return 'android';
+  return 'computadora';
+})();
 
 let vistaGuardada = null;
 try { vistaGuardada = localStorage.getItem('ccg-vista'); } catch { /* sin almacenamiento */ }
@@ -183,7 +191,14 @@ function abrirHoja(html, hash, { apilar = false, desde = null } = {}) {
     history.replaceState({ hoja: 1 }, '', hash);
   }
   hojaContenido.scrollTop = 0;
-  $('#hoja-t', hojaContenido)?.focus({ preventScroll: true });
+  enfocarTitulo();
+}
+// El foco va al título de la ficha (no al botón de cerrar): lo anuncian los lectores de pantalla y no deja un anillo en la X.
+function enfocarTitulo() {
+  const t = $('#hoja-t', hojaContenido);
+  if (!t) return;
+  t.setAttribute('tabindex', '-1');
+  t.focus({ preventScroll: true });
 }
 function cerrarHoja({ instantaneo = false } = {}) {
   if (history.state && history.state.hoja) { cierreInstantaneo = instantaneo; history.back(); }
@@ -226,7 +241,7 @@ hojaVolver.addEventListener('click', () => {
   hojaContenido.innerHTML = previo;
   hojaVolver.hidden = pilaHoja.length === 0;
   entradaFicha();
-  $('#hoja-t', hojaContenido)?.focus({ preventScroll: true });
+  enfocarTitulo();
 });
 hoja.addEventListener('cancel', (e) => { e.preventDefault(); cerrarHoja({ instantaneo: true }); });
 
@@ -323,6 +338,33 @@ async function compartir(id) {
   }
 }
 
+// ---------- Suscripción al calendario ----------
+function abrirSuscripcion(desde = null, { apilar = false } = {}) {
+  abrirHoja(htmlSuscripcion(idx, dispositivo), '#suscribirse', { desde, apilar });
+}
+async function copiarDireccion(boton) {
+  const url = idx.datos.suscripcion.ics;
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const campo = Object.assign(document.createElement('textarea'), { value: url });
+    document.body.append(campo); campo.select(); document.execCommand('copy'); campo.remove();
+  }
+  const texto = boton.querySelector('span');
+  if (texto) { texto.textContent = 'Copiada'; setTimeout(() => { texto.textContent = 'Copiar dirección'; }, 2200); }
+  avisar('Dirección copiada');
+}
+async function compartirGuia() {
+  const web = location.protocol.startsWith('http');
+  const url = web ? `${location.origin}${location.pathname}#suscribirse` : undefined;
+  const texto = `Suscríbete al calendario de la iglesia CCG ${ANIO}: los cambios llegan solos a tu teléfono.`;
+  try {
+    if (navigator.share) { await navigator.share({ title: `Programación CCG ${ANIO}`, text: texto, url }); return; }
+    await navigator.clipboard.writeText(url ? `${texto} ${url}` : texto);
+    avisar('Enlace de la guía copiado');
+  } catch (err) { if (!err || err.name !== 'AbortError') avisar('No se pudo compartir desde este navegador'); }
+}
+
 // ---------- Clics (delegación) ----------
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button, a');
@@ -364,9 +406,15 @@ document.addEventListener('click', (e) => {
     pintarMes();
     contenedor.querySelector(`[data-vista="${ds.vista}"]`)?.focus({ preventScroll: true });
     if (desdeRect) posicionarPulgar(desdeRect);
-  } else if (ds.accion === 'ics-anio') {
-    descargar(`programacion-ccg-${ANIO}.ics`, icsAnio(idx));
-    avisar('Se descargó el calendario completo');
+  } else if (ds.accion === 'suscribir') {
+    abrirSuscripcion(hoja.open ? null : t, { apilar: hoja.open && !!t.closest('#hoja-contenido') });
+  } else if (ds.sus) {
+    hojaContenido.querySelectorAll('.sus-tab').forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+    hojaContenido.querySelectorAll('.sus-panel').forEach((pn) => { pn.hidden = pn.id !== `sus-${ds.sus}`; });
+  } else if (ds.accion === 'copiar-ics') {
+    copiarDireccion(t);
+  } else if (ds.accion === 'compartir-guia') {
+    compartirGuia();
   } else if (ds.accion === 'ics-evento' || ds.accion === 'ics-periodo') {
     const x = ds.accion === 'ics-evento' ? idx.porId.get(ds.id) : idx.periodoPorId.get(ds.id);
     descargar(`ccg-${(x.f || x.ini)}-${normalizar(x.t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.ics`, icsDe(idx, x));
@@ -444,6 +492,7 @@ function enrutar({ inicio = false } = {}) {
   if (h.startsWith('evento-')) abrirEvento(h.slice(7));
   else if (h.startsWith('temporada-')) abrirPeriodo(h.slice(10));
   else if (h.startsWith('dia-')) abrirDia(h.slice(4));
+  else if (h === 'suscribirse') abrirSuscripcion();
 }
 enrutar({ inicio: true });
 // Un enlace con # abierto sobre la página ya cargada (pushState/replaceState no disparan este evento).

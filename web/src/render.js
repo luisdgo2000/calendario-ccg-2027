@@ -246,7 +246,8 @@ ${durante.length ? `<p class="hoja-durante">Durante ${durante.map((p) => `<butto
 <div class="hoja-acciones">
   <button class="btn btn-pri" data-accion="ics-evento" data-id="${ev.id}">${ico('calendar-plus')}Agregar a mi calendario</button>
   <button class="btn btn-sec" data-accion="compartir" data-id="${ev.id}">${ico('share-network')}Compartir</button>
-</div>`;
+</div>
+<p class="hoja-sus">¿Quieres todos los eventos en tu teléfono? <button class="enlace" data-accion="suscribir">Suscríbete al calendario</button></p>`;
 }
 
 export function htmlPeriodo(idx, p) {
@@ -307,4 +308,72 @@ export function htmlSelector(idx, mesActual) {
     const n = idx.eventosDelMes(mes.n).length;
     return `<li><button class="sel-mes" data-mes="${mes.n}" aria-current="${mes.n === mesActual ? 'true' : 'false'}"><span class="sel-n">${esc(mes.nombre)}</span><span class="sel-c">${n} eventos</span></button></li>`;
   }).join('')}</ol>`;
+}
+
+// ---------- Suscripción al calendario (iPhone, Android y computadora) ----------
+const tecla = (t) => `<strong class="tecla">${t}</strong>`;
+const pasos = (lista) => `<ol class="pasos">${lista.map((p, i) => `<li><span class="paso-n" aria-hidden="true">${i + 1}</span><p>${p}</p></li>`).join('')}</ol>`;
+const mas = (titulo, cuerpo) => `<details class="sus-mas"><summary>${titulo}${ico('caret-right', 'ico sus-flecha')}</summary><div class="sus-mas-cuerpo">${cuerpo}</div></details>`;
+const copiar = (sus) => `<div class="sus-direccion"><code>${esc(sus.ics)}</code><button class="btn btn-sec sus-copiar" data-accion="copiar-ics">${ico('copy')}<span>Copiar dirección</span></button></div>`;
+
+export function htmlSuscripcion(idx, dispositivo = 'computadora') {
+  const sus = idx.datos.suscripcion;
+  const nombre = 'Programación CCG ' + idx.datos.anio;
+  const nombres = { iphone: 'iPhone', android: 'Android', computadora: 'computadora' };
+  const pestana = (id, icono, texto) => `<button class="sus-tab" data-sus="${id}" aria-pressed="${dispositivo === id}" aria-controls="sus-${id}">${ico(icono)}<span>${texto}</span></button>`;
+  const panel = (id, contenido) => `<section class="sus-panel" id="sus-${id}" aria-label="${nombres[id]}"${dispositivo === id ? '' : ' hidden'}>${contenido}</section>`;
+
+  const iphone = `
+  <a class="btn btn-pri sus-boton" href="${esc(sus.webcal)}">${ico('apple-logo')}Suscribirme en el iPhone</a>
+  ${pasos([
+    `Toca el botón ${tecla('Suscribirme en el iPhone')}.`,
+    `El iPhone te pregunta si quieres suscribirte: toca ${tecla('Suscribirse')}.`,
+    `Toca ${tecla('Agregar')}, arriba a la derecha. ¡Listo!`,
+    `Abre la app ${tecla('Calendario')}: ahí verás los eventos de la iglesia.`,
+  ])}
+  <p class="sus-nota">Cuando la iglesia cambie algo, el cambio llega solo a tu iPhone (a veces tarda unas horas).</p>
+  ${mas('¿No se abrió nada?', `<p>Copia la dirección del calendario:</p>${copiar(sus)}${pasos([
+    `Abre la app ${tecla('Calendario')} y toca ${tecla('Calendarios')}, abajo.`,
+    `Toca ${tecla('Agregar calendario')} y luego ${tecla('Agregar calendario suscrito')}.`,
+    `Pega la dirección y toca ${tecla('Suscribirse')}. Después, ${tecla('Agregar')}.`,
+  ])}`)}
+  ${mas('Ocultarlo o quitarlo', `<p><b>Para ocultarlo un rato:</b> en ${tecla('Calendario')}, toca ${tecla('Calendarios')} y quita la marca de «${nombre}». Para volver a verlo, márcalo otra vez.</p>
+    <p><b>Para quitarlo del todo:</b> en ${tecla('Calendarios')}, toca la ⓘ junto a «${nombre}» y luego ${tecla('Eliminar calendario')}.</p>`)}`;
+
+  const android = `
+  <a class="btn btn-pri sus-boton" href="${esc(sus.google)}" target="_blank" rel="noopener">${ico('android-logo')}Agregar a mi Google Calendar</a>
+  ${pasos([
+    `Toca el botón ${tecla('Agregar a mi Google Calendar')}. Se abre Google Calendar.`,
+    `Si te lo pide, entra con tu cuenta de Google (la misma de tu teléfono).`,
+    `Cuando pregunte si quieres agregar el calendario, toca ${tecla('Agregar')}.`,
+    `Abre la app ${tecla('Google Calendar')}: en unos minutos aparecen los eventos de la iglesia.`,
+  ])}
+  <p class="sus-nota">Cuando la iglesia cambie algo, el cambio llega solo a tu teléfono.</p>
+  ${mas('¿No te preguntó nada?', `<p>Algunos teléfonos abren una versión pequeña de Google Calendar que no permite agregar calendarios. En ese caso:</p>${pasos([
+    `En Chrome, toca ${tecla('⋮')} (arriba a la derecha) y marca la opción de ${tecla('sitio para computadora')}.`,
+    `Vuelve a tocar el botón ${tecla('Agregar a mi Google Calendar')} y luego ${tecla('Agregar')}.`,
+  ])}<p>Si sigue sin funcionar, hazlo una vez desde una computadora con la misma cuenta de Google: el calendario pasa solo a tu teléfono.</p>`)}
+  ${mas('No lo veo en la app', `<p>En ${tecla('Google Calendar')}, toca ${tecla('☰')} (el menú) y marca «${nombre}».</p>
+    <p>Si no aparece en la lista: ${tecla('☰')} → ${tecla('Configuración')} → «${nombre}» → activa ${tecla('Sincronizar')}.</p>
+    <p>¿Usas el calendario de Samsung? Si tu cuenta de Google está en el teléfono, también aparece ahí.</p>`)}
+  ${mas('Ocultarlo o quitarlo', `<p><b>Para ocultarlo un rato:</b> en ${tecla('Google Calendar')}, toca ${tecla('☰')} y quita la marca de «${nombre}».</p>
+    <p><b>Para quitarlo del todo:</b> entra a calendar.google.com en una computadora, toca ${tecla('⋮')} junto a «${nombre}» y elige ${tecla('Anular suscripción')}.</p>`)}
+  ${mas('Sin cuenta de Google', `<p>Instala la app gratuita ${tecla('ICSx⁵')}, toca ${tecla('+')} y pega esta dirección:</p>${copiar(sus)}`)}`;
+
+  const computadora = `
+  <a class="btn btn-pri sus-boton" href="${esc(sus.google)}" target="_blank" rel="noopener">${ico('desktop')}Agregar a Google Calendar</a>
+  ${pasos([
+    `Haz clic en ${tecla('Agregar a Google Calendar')} y entra con tu cuenta de Google si te lo pide.`,
+    `Haz clic en ${tecla('Agregar')}. Si usas la misma cuenta en tu teléfono, el calendario aparece también ahí.`,
+  ])}
+  ${mas('Outlook, Mac u otro calendario', `<p>Copia la dirección del calendario:</p>${copiar(sus)}
+    <p><b>Outlook:</b> ${tecla('Agregar calendario')} → ${tecla('Suscribirse desde la web')} → pega la dirección.</p>
+    <p><b>Mac (app Calendario):</b> ${tecla('Archivo')} → ${tecla('Nueva suscripción a calendario')} → pega la dirección.</p>`)}`;
+
+  return `<h2 class="hoja-titulo" id="hoja-t">El calendario en tu teléfono</h2>
+<p class="sus-lead">Te suscribes una sola vez y los cambios llegan solos. Lo puedes ocultar o quitar cuando quieras.</p>
+<div class="sus-tabs" role="group" aria-label="Elige tu dispositivo">${pestana('iphone', 'apple-logo', 'iPhone')}${pestana('android', 'android-logo', 'Android')}${pestana('computadora', 'desktop', 'Computadora')}</div>
+${panel('iphone', iphone)}${panel('android', android)}${panel('computadora', computadora)}
+<p class="sus-horas">Las horas que verás en tu calendario son de referencia: los horarios reales están por confirmar.</p>
+<button class="btn btn-sec sus-compartir" data-accion="compartir-guia">${ico('share-network')}Enviar esta guía a alguien</button>`;
 }

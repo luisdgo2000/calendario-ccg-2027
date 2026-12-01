@@ -60,9 +60,3 @@ function veventoDe(idx, x, s) {
 export function icsDe(idx, x) {
   return envolver([veventoDe(idx, x, sello())], `Programación CCG ${idx.datos.anio}`);
 }
-
-export function icsAnio(idx) {
-  const s = sello();
-  const todos = idx.datos.periodos.map((p) => veventoDe(idx, p, s)).concat(idx.datos.eventos.map((e) => veventoDe(idx, e, s)));
-  return envolver(todos, `Programación CCG ${idx.datos.anio}`);
-}

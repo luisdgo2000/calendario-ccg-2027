@@ -30,7 +30,7 @@ Shared massively by link; first opened on mid-range phones over mobile data, oft
 
 - Data source: `PROGRAMACION_CCG_2027.md` (single source of truth; 331 day events across 218 days + 22 multi-day events = 353). The page must be generated from it, never hand-copied.
 - **Times are not defined yet.** Weekday activities happen at night; the page must say «Horario por confirmar» and must not show the placeholder 1-hour blocks used for Google Calendar. The only real time in the PDF is «Culto 6:00 p.m.».
-- Include: month leaders («Mes a cargo de…»), verse of the month, vision and mission, and «save to my phone's calendar» (.ics per event and for the whole year). Confirmed by the user.
+- Include: month leaders («Mes a cargo de…»), verse of the month, vision and mission, «save to my phone's calendar» (.ics per event) and a subscription to the public Google Calendar (iPhone, Android, computer) so changes reach every phone without touching devices. The yearly .ics download was replaced by the subscription (user request, 2026-12-01). Confirmed by the user.
 - Name shown: «CCG» only (as in the PDF). No logo asset provided.
 - Ignore the vertical «Día para la familia» Friday text from the PDF (user instruction).
 - Six interpretation doubts remain open (see §5 of the Markdown); the page reflects the current interpretation.
