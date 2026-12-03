@@ -419,5 +419,5 @@ La página arma sus botones de suscripción con `GOOGLE_CALENDAR_ID` (sección 1
 En la página, el botón **Suscribirme al calendario** abre una guía que reconoce el dispositivo. El enlace directo a la guía es `https://luisdgo2000.github.io/calendario-ccg-2027/#suscribirse`, para mandarlo por WhatsApp.
 
 - **iPhone:** un botón abre el diálogo de suscripción del Calendario (`webcal://`). Se oculta o se quita desde **Calendarios**.
-- **Android:** un botón agrega el calendario a la cuenta de Google y pasa solo a la app Google Calendar (y al calendario de Samsung si la cuenta está en el teléfono). Google no permite suscribirse desde la app, por eso se hace con el enlace.
+- **Android:** el botón abre Chrome (no la app ni el navegador de WhatsApp) en `calendar.google.com/calendar/render?cid=…`, la persona toca «Agregar» y el calendario pasa solo a la app Google Calendar (y al calendario de Samsung si la cuenta está en el teléfono). Google no permite suscribirse desde su app, por eso se hace en el navegador. Plan B: en Chrome, ⋮ → «Sitio para computadoras». Sin cuenta de Google: la app ICSx⁵ (de pago en Google Play, gratis en F-Droid).
 - **Computadora, Outlook, Mac:** botón de Google Calendar o la dirección pública para copiar.

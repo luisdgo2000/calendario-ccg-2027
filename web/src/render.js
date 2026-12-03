@@ -341,24 +341,25 @@ export function htmlSuscripcion(idx, dispositivo = 'computadora') {
     <p><b>Para quitarlo del todo:</b> en ${tecla('Calendarios')}, toca la ⓘ junto a «${nombre}» y luego ${tecla('Eliminar calendario')}.</p>`)}`;
 
   const android = `
-  <a class="btn btn-pri sus-boton" href="${esc(sus.google)}" target="_blank" rel="noopener">${ico('android-logo')}Agregar a mi Google Calendar</a>
+  <a class="btn btn-pri sus-boton" href="${esc(sus.android)}">${ico('android-logo')}Agregar a mi Google Calendar</a>
+  <p class="sus-nota">Google solo permite agregar calendarios desde el navegador, no desde su app. Por eso el botón abre Chrome; después el calendario aparece solo en la app.</p>
   ${pasos([
-    `Toca el botón ${tecla('Agregar a mi Google Calendar')}. Se abre Google Calendar.`,
+    `Toca el botón ${tecla('Agregar a mi Google Calendar')}. Se abre Chrome.`,
     `Si te lo pide, entra con tu cuenta de Google (la misma de tu teléfono).`,
-    `Cuando pregunte si quieres agregar el calendario, toca ${tecla('Agregar')}.`,
-    `Abre la app ${tecla('Google Calendar')}: en unos minutos aparecen los eventos de la iglesia.`,
+    `Toca ${tecla('Agregar')} cuando pregunte si quieres agregar el calendario.`,
+    `¿No aparece ${tecla('Agregar')}? Toca ${tecla('⋮')} (arriba a la derecha), marca ${tecla('Sitio para computadoras')} y vuelve a tocar el botón de esta página.`,
+    `Abre la app ${tecla('Google Calendar')}: en unos minutos aparece «${nombre}».`,
   ])}
   <p class="sus-nota">Cuando la iglesia cambie algo, el cambio llega solo a tu teléfono.</p>
-  ${mas('¿No te preguntó nada?', `<p>Algunos teléfonos abren una versión pequeña de Google Calendar que no permite agregar calendarios. En ese caso:</p>${pasos([
-    `En Chrome, toca ${tecla('⋮')} (arriba a la derecha) y marca la opción de ${tecla('sitio para computadora')}.`,
-    `Vuelve a tocar el botón ${tecla('Agregar a mi Google Calendar')} y luego ${tecla('Agregar')}.`,
-  ])}<p>Si sigue sin funcionar, hazlo una vez desde una computadora con la misma cuenta de Google: el calendario pasa solo a tu teléfono.</p>`)}
   ${mas('No lo veo en la app', `<p>En ${tecla('Google Calendar')}, toca ${tecla('☰')} (el menú) y marca «${nombre}».</p>
     <p>Si no aparece en la lista: ${tecla('☰')} → ${tecla('Configuración')} → «${nombre}» → activa ${tecla('Sincronizar')}.</p>
     <p>¿Usas el calendario de Samsung? Si tu cuenta de Google está en el teléfono, también aparece ahí.</p>`)}
+  ${mas('Si nada de esto funciona', `<p>Hazlo una sola vez desde una computadora, con la misma cuenta de Google: abre esta página, elige ${tecla('Computadora')} y haz clic en ${tecla('Agregar a Google Calendar')}. El calendario pasa solo a tu teléfono.</p>`)}
   ${mas('Ocultarlo o quitarlo', `<p><b>Para ocultarlo un rato:</b> en ${tecla('Google Calendar')}, toca ${tecla('☰')} y quita la marca de «${nombre}».</p>
     <p><b>Para quitarlo del todo:</b> entra a calendar.google.com en una computadora, toca ${tecla('⋮')} junto a «${nombre}» y elige ${tecla('Anular suscripción')}.</p>`)}
-  ${mas('Sin cuenta de Google', `<p>Instala la app gratuita ${tecla('ICSx⁵')}, toca ${tecla('+')} y pega esta dirección:</p>${copiar(sus)}`)}`;
+  ${mas('Sin cuenta de Google', `<p>La app ${tecla('ICSx⁵')} agrega el calendario al teléfono sin cuenta de Google (es de pago en Google Play y gratis en F-Droid). Si ya la tienes, este botón la abre con la dirección puesta:</p>
+    <a class="btn btn-sec sus-app" href="${esc(sus.icsx5)}">${ico('android-logo')}Abrir en ICSx⁵</a>
+    <p>O cópiala y pégala en la app:</p>${copiar(sus)}`)}`;
 
   const computadora = `
   <a class="btn btn-pri sus-boton" href="${esc(sus.google)}" target="_blank" rel="noopener">${ico('desktop')}Agregar a Google Calendar</a>

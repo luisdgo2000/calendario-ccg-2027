@@ -531,7 +531,7 @@ dialog.capa::backdrop { background: transparent; }
 .sus-direccion { display: grid; gap: 8px; padding: 12px; border-radius: var(--r); background: var(--superficie-2); }
 .sus-direccion code { font-size: 0.8rem; line-height: 1.4; word-break: break-all; color: var(--tinta-2); }
 .sus-copiar { justify-self: start; min-height: 44px; }
-.sus-compartir { justify-self: start; }
+.sus-compartir, .sus-app { justify-self: start; }
 .hoja-sus { color: var(--tinta-2); font-size: 0.95rem; }
 .enlace { color: var(--hoja); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; min-height: 44px; }
 @media (hover: hover) and (pointer: fine) { .sus-tab[aria-pressed="false"]:hover { color: var(--tinta); } .enlace:hover { color: var(--tinta); } }

@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-01T22:46:56.478Z",
-  "total": 82,
+  "fecha": "2026-12-03T17:13:50.315Z",
+  "total": 87,
   "fallas": 0,
   "pruebas": [
     {
@@ -167,6 +167,12 @@
     },
     {
       "grupo": "Suscripción",
+      "nombre": "El enlace de Google usa «render?cid=» (el formato «u/0?cid=» pierde el calendario en Android)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
       "nombre": "«Copiar dirección» copia la dirección pública .ics",
       "ok": true,
       "detalle": ""
@@ -259,7 +265,7 @@
       "grupo": "Ficha",
       "nombre": "Al cerrar con el botón, la ficha vuelve encogiéndose hacia el día",
       "ok": true,
-      "detalle": "28 cuadros, mínimo 233 px"
+      "detalle": "27 cuadros, mínimo 233 px"
     },
     {
       "grupo": "Ficha",
@@ -295,7 +301,7 @@
       "grupo": "Cierre",
       "nombre": "escritorio, día de la cuadrícula: la X cierra, el velo solo se aclara y la ficha se desvanece sin estirarse",
       "ok": true,
-      "detalle": "cerró en el cuadro 28; velo que vuelve a oscurecer: no; se estira: no; último cuadro velo 0.04 / ficha 0.00"
+      "detalle": "cerró en el cuadro 27; velo que vuelve a oscurecer: no; se estira: no; último cuadro velo 0.03 / ficha 0.00"
     },
     {
       "grupo": "Cierre",
@@ -335,13 +341,37 @@
     },
     {
       "grupo": "Suscripción",
-      "nombre": "En Android abre su pestaña y el botón correcto (Google Calendar)",
+      "nombre": "En Android abre su pestaña y el botón correcto (Chrome → Google Calendar)",
       "ok": true,
-      "detalle": "Android · https://calendar.google.com/calendar/u/0?cid=MDM…"
+      "detalle": "Android · intent://calendar.google.com/calendar/render?cid…"
     },
     {
       "grupo": "Suscripción",
       "nombre": "En Android la guía tiene pasos numerados, ayuda y cómo quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "Android abre Chrome con el calendario y, si no hay Chrome, el mismo enlace en el navegador",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "Android sin cuenta de Google: ICSx⁵ con la dirección puesta (o su página en Google Play)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "La guía de Android explica que se agrega desde Chrome y ofrece «Sitio para computadoras» como plan B",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "Suscripción",
+      "nombre": "La sección «Sin cuenta de Google» tiene el botón de ICSx⁵ y no dice que es gratis en Google Play",
       "ok": true,
       "detalle": ""
     },

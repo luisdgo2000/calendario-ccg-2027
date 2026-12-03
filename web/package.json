@@ -1,6 +1,6 @@
 {
   "name": "calendario-ccg-2027-web",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Calendario web 3D de la Programación CCG 2027 (generado desde PROGRAMACION_CCG_2027.md).",

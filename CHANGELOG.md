@@ -3,6 +3,17 @@
 Todos los cambios notables de este proyecto se documentan aquí.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [SemVer](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-12-03
+
+### Corregido
+
+- Android: el botón «Agregar a mi Google Calendar» perdía el calendario. Google mandaba el enlace `u/0?cid=` a su versión móvil, que no permite agregar calendarios. Ahora usa `render?cid=`, que llega con el calendario, y abre Chrome (no el navegador de WhatsApp ni la app de Calendar, que no puede agregarlo).
+- La guía decía que ICSx⁵ es gratis: es de pago en Google Play y gratis en F-Droid.
+
+### Cambiado
+
+- La guía de Android explica que el calendario se agrega en Chrome y luego aparece solo en la app, con «Sitio para computadoras» como plan B y un botón para abrir ICSx⁵ con la dirección puesta.
+
 ## [1.1.0] - 2026-12-01
 
 ### Agregado

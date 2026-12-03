@@ -130,7 +130,9 @@ async function axe(page, etiqueta) {
     (await page.locator('#hoja-t').innerText()).includes('El calendario en tu teléfono') && new URL(page.url()).hash === '#suscribirse');
   ok('Suscripción', 'En computadora abre la pestaña Computadora con el botón de Google Calendar',
     (await page.locator('.sus-tab[aria-pressed="true"]').innerText()).trim() === 'Computadora' && (await page.locator('.sus-panel:not([hidden]) .sus-boton').getAttribute('href')) === sus.google);
-  ok('Suscripción', 'El botón de Google lleva el ID público del calendario', Buffer.from(new URL(sus.google).searchParams.get('cid'), 'base64').toString() === '0318be90e884f4a56e24371423d4c5cbdd301f14752966bb7011f6d8927d9726@group.calendar.google.com');
+  const ID_PUBLICO = '0318be90e884f4a56e24371423d4c5cbdd301f14752966bb7011f6d8927d9726@group.calendar.google.com';
+  ok('Suscripción', 'El botón de Google lleva el ID público del calendario', new URL(sus.google).searchParams.get('cid') === ID_PUBLICO);
+  ok('Suscripción', 'El enlace de Google usa «render?cid=» (el formato «u/0?cid=» pierde el calendario en Android)', new URL(sus.google).pathname === '/calendar/render');
   await page.locator('.sus-panel:not([hidden]) details summary').first().click();
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.locator('.sus-panel:not([hidden]) [data-accion="copiar-ics"]').click();
@@ -296,15 +298,37 @@ async function axe(page, etiqueta) {
     iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
     android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
   };
-  for (const [disp, nombre, esperado] of [['iphone', 'iPhone', datos.suscripcion.webcal], ['android', 'Android', datos.suscripcion.google]]) {
+  for (const [disp, nombre, esperado] of [['iphone', 'iPhone', datos.suscripcion.webcal], ['android', 'Android', datos.suscripcion.android]]) {
     const { ctx, page, errores } = await pagina({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: UA[disp] });
     await page.goto(url + HOY + '#suscribirse');
     await page.locator('#hoja[open]').waitFor();
     const activa = (await page.locator('.sus-tab[aria-pressed="true"]').innerText()).trim();
     const href = await page.locator('.sus-panel:not([hidden]) .sus-boton').getAttribute('href');
-    ok('Suscripción', `En ${nombre} abre su pestaña y el botón correcto (${disp === 'iphone' ? 'webcal://' : 'Google Calendar'})`, activa === nombre && href === esperado, `${activa} · ${href.slice(0, 48)}…`);
+    ok('Suscripción', `En ${nombre} abre su pestaña y el botón correcto (${disp === 'iphone' ? 'webcal://' : 'Chrome → Google Calendar'})`, activa === nombre && href === esperado, `${activa} · ${href.slice(0, 48)}…`);
     ok('Suscripción', `En ${nombre} la guía tiene pasos numerados, ayuda y cómo quitarlo`,
       (await page.locator('.sus-panel:not([hidden]) .pasos li').count()) >= 3 && (await page.locator('.sus-panel:not([hidden]) details').count()) >= 2 && errores.length === 0);
+    await ctx.close();
+  }
+  // Android: Google no deja agregar calendarios desde su app, así que el botón abre Chrome (fuera de WhatsApp
+  // y sin que la app de Calendar capture el enlace) en «render?cid=», y si no hay Chrome cae al mismo enlace.
+  {
+    const a = datos.suscripcion.android;
+    const fallback = decodeURIComponent((a.match(/S\.browser_fallback_url=([^;]+)/) || [])[1] || '');
+    ok('Suscripción', 'Android abre Chrome con el calendario y, si no hay Chrome, el mismo enlace en el navegador',
+      a.startsWith('intent://calendar.google.com/calendar/render?cid=') && a.includes(';scheme=https;') && a.includes(';package=com.android.chrome;') && a.endsWith(';end') && fallback === datos.suscripcion.google);
+    const i = datos.suscripcion.icsx5;
+    const fb = decodeURIComponent((i.match(/S\.browser_fallback_url=([^;]+)/) || [])[1] || '');
+    ok('Suscripción', 'Android sin cuenta de Google: ICSx⁵ con la dirección puesta (o su página en Google Play)',
+      i.startsWith('intent://calendar.google.com/calendar/ical/') && i.includes('/public/basic.ics#Intent;scheme=webcal;package=at.bitfire.icsdroid;') && fb === 'https://play.google.com/store/apps/details?id=at.bitfire.icsdroid');
+    const { ctx, page } = await pagina({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: UA.android });
+    await page.goto(url + HOY + '#suscribirse');
+    await page.locator('#hoja[open]').waitFor();
+    const panel = page.locator('#sus-android');
+    ok('Suscripción', 'La guía de Android explica que se agrega desde Chrome y ofrece «Sitio para computadoras» como plan B',
+      (await panel.innerText()).includes('Chrome') && (await panel.innerText()).includes('Sitio para computadoras'));
+    await panel.locator('details', { hasText: 'Sin cuenta de Google' }).locator('summary').click();
+    ok('Suscripción', 'La sección «Sin cuenta de Google» tiene el botón de ICSx⁵ y no dice que es gratis en Google Play',
+      (await panel.locator(`a[href="${i}"]`).count()) === 1 && !(await panel.innerText()).includes('app gratuita'));
     await ctx.close();
   }
   for (const f of ['dist/index.html', 'dist/calendario-ccg-2027.html']) {

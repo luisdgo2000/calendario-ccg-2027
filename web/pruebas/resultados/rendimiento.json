@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-01T22:48:20.191Z",
+  "fecha": "2026-12-03T17:13:50.604Z",
   "perfiles": [
     {
       "id": "escritorio",
@@ -26,19 +26,19 @@
         "fcp": 88,
         "lcp": 88,
         "cls": 0,
-        "tbt": 12,
+        "tbt": 11,
         "tareasLargas": 1,
-        "escenaLista": 185.90000009536743,
-        "inicialKB": 115.8154296875,
+        "escenaLista": 184.5,
+        "inicialKB": 115.927734375,
         "escenaKB": 156.349609375,
         "peticiones": 6,
         "heapMB": 9.5367431640625
       },
-      "listaMuro": 194,
+      "listaMuro": 190,
       "gpu": {
         "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
         "dpr": 1.75,
-        "dibujados": 282,
+        "dibujados": 293,
         "nivel": "alto",
         "mes": 3,
         "efectos": [
@@ -64,50 +64,50 @@
       "fluidez": {
         "reposo": {
           "cuadros": 360,
-          "fps": 119.6,
+          "fps": 119.7,
           "p50": 8.3,
-          "p95": 9.3,
-          "max": 9.4,
+          "p95": 10,
+          "max": 10.4,
           "largos": 0
         },
         "vuelos": {
-          "cuadros": 992,
-          "fps": 110.1,
+          "cuadros": 1007,
+          "fps": 111.7,
           "p50": 8.3,
-          "p95": 16.7,
-          "max": 17.7,
+          "p95": 16.6,
+          "max": 17.5,
           "largos": 0
         },
         "barrido": {
           "cuadros": 311,
           "fps": 119.3,
           "p50": 8.3,
-          "p95": 9.2,
-          "max": 9.4,
+          "p95": 9.9,
+          "max": 10.3,
           "largos": 0
         },
         "desplazar": {
           "cuadros": 310,
           "fps": 118.9,
           "p50": 8.3,
-          "p95": 9.3,
-          "max": 16.6,
+          "p95": 9.7,
+          "max": 16.7,
           "largos": 0
         },
         "cambioMes": {
           "cuadros": 383,
-          "fps": 119.3,
+          "fps": 119.4,
           "p50": 8.3,
-          "p95": 9.1,
-          "max": 9.4,
+          "p95": 9.4,
+          "max": 10.3,
           "largos": 0
         },
         "hoja": {
-          "cuadros": 288,
-          "fps": 119.7,
+          "cuadros": 287,
+          "fps": 119.2,
           "p50": 8.3,
-          "p95": 9,
-          "max": 9.4,
+          "p95": 9.3,
+          "max": 10.4,
           "largos": 0
         }
       },
@@ -126,13 +126,13 @@
         ],
         [
           "TBT (bloqueo del hilo, incluye cargar el 3D)",
-          "12 ms",
+          "11 ms",
           "< 100 ms",
           true
         ],
         [
           "Peso inicial transferido (sin el 3D)",
-          "115.8 KB",
+          "115.9 KB",
           "< 130 KB",
           true
         ],
@@ -144,37 +144,37 @@
         ],
         [
           "Fluidez en reposo (cuadros/s de la página)",
-          "119.6",
+          "119.7",
           "≥ 55",
           true
         ],
         [
           "Recorrido de la portada 3D (con efectos): p95 por cuadro",
-          "16.7 ms",
+          "16.6 ms",
           "< 25 ms",
           true
         ],
         [
           "Pasar el cursor por 18 días de la cuadrícula: p95 por cuadro",
-          "9.2 ms",
+          "9.9 ms",
           "< 25 ms",
           true
         ],
         [
           "Desplazamiento de la página: p95 por cuadro",
-          "9.3 ms",
+          "9.7 ms",
           "< 25 ms",
           true
         ],
         [
           "Cambio de mes (DOM): p95 por cuadro",
-          "9.1 ms",
+          "9.4 ms",
           "< 25 ms",
           true
         ],
         [
           "Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro",
-          "9 ms",
+          "9.3 ms",
           "< 25 ms",
           true
         ]
@@ -209,18 +209,18 @@
         "p95": 34
       },
       "carga": {
-        "fcp": 404,
-        "lcp": 496,
+        "fcp": 408,
+        "lcp": 492,
         "cls": 0,
-        "tbt": 74,
+        "tbt": 76,
         "tareasLargas": 3,
-        "escenaLista": 1881.5,
-        "inicialKB": 115.8154296875,
+        "escenaLista": 1892.5999999046326,
+        "inicialKB": 115.927734375,
         "escenaKB": 156.349609375,
         "peticiones": 6,
         "heapMB": 9.5367431640625
       },
-      "listaMuro": 2071,
+      "listaMuro": 2092,
       "gpu": {
         "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
         "dpr": 1.5,
@@ -250,47 +250,47 @@
           "cuadros": 359,
           "fps": 119.5,
           "p50": 8.3,
-          "p95": 9.2,
-          "max": 9.4,
+          "p95": 9.8,
+          "max": 10.3,
           "largos": 0
         },
         "vuelos": {
-          "cuadros": 1079,
-          "fps": 119.8,
+          "cuadros": 1080,
+          "fps": 119.9,
           "p50": 8.3,
-          "p95": 9.2,
-          "max": 9.4,
+          "p95": 9.8,
+          "max": 10.4,
           "largos": 0
         },
         "desplazar": {
           "cuadros": 311,
           "fps": 119.4,
           "p50": 8.3,
-          "p95": 9.1,
-          "max": 9.4,
+          "p95": 9.9,
+          "max": 10.4,
           "largos": 0
         },
         "cambioMes": {
-          "cuadros": 437,
+          "cuadros": 436,
           "fps": 117.7,
           "p50": 8.3,
-          "p95": 9.2,
-          "max": 50.2,
+          "p95": 9.9,
+          "max": 49.7,
           "largos": 0.2
         },
         "hoja": {
-          "cuadros": 284,
-          "fps": 118.1,
+          "cuadros": 287,
+          "fps": 119.3,
           "p50": 8.3,
-          "p95": 9.3,
-          "max": 33.4,
+          "p95": 10,
+          "max": 15.1,
           "largos": 0
         }
       },
       "chequeos": [
         [
           "LCP (pintura del contenido principal)",
-          "496 ms",
+          "492 ms",
           "< 2500 ms",
           true
         ],
@@ -302,13 +302,13 @@
         ],
         [
           "TBT (bloqueo del hilo, incluye cargar el 3D)",
-          "74 ms",
+          "76 ms",
           "< 300 ms",
           true
         ],
         [
           "Peso inicial transferido (sin el 3D)",
-          "115.8 KB",
+          "115.9 KB",
           "< 130 KB",
           true
         ],
@@ -326,25 +326,25 @@
         ],
         [
           "Recorrido de la portada 3D (con efectos): p95 por cuadro",
-          "9.2 ms",
+          "9.8 ms",
           "< 34 ms",
           true
         ],
         [
           "Desplazamiento de la página: p95 por cuadro",
-          "9.1 ms",
+          "9.9 ms",
           "< 34 ms",
           true
         ],
         [
           "Cambio de mes (DOM): p95 por cuadro",
-          "9.2 ms",
+          "9.9 ms",
           "< 34 ms",
           true
         ],
         [
           "Abrir y cerrar una fecha (ficha que crece desde el día): p95 por cuadro",
-          "9.3 ms",
+          "10 ms",
           "< 34 ms",
           true
         ]

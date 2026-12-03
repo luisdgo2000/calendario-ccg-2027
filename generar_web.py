@@ -9,7 +9,6 @@ Apps Script salen siempre de la misma fuente. Además:
 
 Uso:  python3 generar_web.py        (solo stdlib, Python 3.9+)
 """
-import base64
 import datetime as dt
 import json
 import pathlib
@@ -88,11 +87,21 @@ def suscripcion(cid):
         raise SystemExit("GOOGLE_CALENDAR_ID debe ser solo el ID del calendario (sin la «dirección secreta»).")
     if not re.match(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}$", cid):
         raise SystemExit("GOOGLE_CALENDAR_ID no parece un ID de calendario: %r" % cid)
-    ics = "https://calendar.google.com/calendar/ical/%s/public/basic.ics" % urllib.parse.quote(cid, safe="")
+    enc = urllib.parse.quote(cid, safe="")
+    ics = "https://calendar.google.com/calendar/ical/%s/public/basic.ics" % enc
+    # «render?cid=» conserva el calendario también en Android (el formato «u/0?cid=» lo pierde al
+    # redirigir a la versión móvil de Google Calendar, que no permite agregar calendarios).
+    google = "https://calendar.google.com/calendar/render?cid=" + enc
+    q = lambda u: urllib.parse.quote(u, safe="")
+    play_icsx5 = "https://play.google.com/store/apps/details?id=at.bitfire.icsdroid"
     return {
-        "ics": ics,                                   # Outlook, Mac y apps de Android sin Google
-        "webcal": "webcal://" + ics[len("https://"):],  # iPhone: abre el diálogo de suscripción
-        "google": "https://calendar.google.com/calendar/u/0?cid=" + base64.b64encode(cid.encode()).decode().rstrip("="),
+        "ics": ics,                                    # Outlook, Mac y otras apps
+        "webcal": "webcal://" + ics[len("https://"):],   # iPhone: abre el diálogo de suscripción
+        "google": google,                              # computadora
+        # Android: abre en Chrome (no dentro de WhatsApp ni en la app de Calendar, que no puede agregar).
+        "android": "intent://%s#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=%s;end" % (google[len("https://"):], q(google)),
+        # Android sin cuenta de Google: abre ICSx⁵ con la dirección puesta (o su página en Google Play).
+        "icsx5": "intent://%s#Intent;scheme=webcal;package=at.bitfire.icsdroid;S.browser_fallback_url=%s;end" % (ics[len("https://"):], q(play_icsx5)),
     }
 
 
